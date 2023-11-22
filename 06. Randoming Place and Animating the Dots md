@@ -1,0 +1,51 @@
+# Tidy Up the Dots
+
+## Randoming Placing the Dots
+
+To create randomly placed dots add the following to the `placeDots` function:
+
+```javascript
+let dotTop = Math.random() * (playGround.offsetHeight - dotSize)
+let dotLeft = Math.random() * (playGround.offsetWidth - dotSize)
+```
+These lines calculate random top and left positions for the dot within the game area, ensuring that the dot is entirely visible.
+
+Underneath where the dots are added to the DOM with `appendChild` add the new `top` and `left` values.  We are able to use these because the `playGround` is set to `position:absolute`.
+
+```javascript
+playGround.appendChild(newDot);
+newDot.style.top = dotTop + 'px';
+newDot.style.left = dotLeft + 'px';
+```
+
+## Animating the Dots
+
+```css
+.dot {
+	position: absolute;
+	width: 25px;
+	height: 25px;
+	background-color: #6FC5DF;
+	border-radius: 18px;
+	transform: scale(0);
+	animation: newDot 0.5s ease-in forwards;
+}
+```
+
+... and the animation `newDot` @keyframe of:
+
+```css
+@keyframes newDot {
+	0% {
+		transform: scale(0.5);
+	}
+
+	50% {
+		transform: scale(var(--transform-size));
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+```
